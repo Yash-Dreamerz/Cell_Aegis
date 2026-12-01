@@ -1,62 +1,32 @@
-# battery 80% and 20% check
-# notification
-# speak
-# at 15% Hybernate
 # pyinstaller --onefile --collect-all plyer "G:\My Drive\Programmings!\CODES.py\Dreamer's Projects!\Power_Manager.py"
 
-import pyttsx3 #speaking
-import plyer #notifications
+import notification_function
 import psutil # for battery sensors
 import time
 import winsound # for beep sound
 import os
-import requests
-from dotenv import load_dotenv
+import send_bot_alert
+import speak_function
 
 # Speak Function
-def speak(text):
-    engine = pyttsx3.init()
-    engine.setProperty("rate",150)
-    engine.setProperty("volume",1)
-    print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~")
-    print(text)
-    engine.say(text)
-    engine.runAndWait()
+speak = speak_function.speak
 
 # Notification function
-def notify(heading,sms,timeup):
-    notifications = plyer.notification
-    notifications.notify(title = heading, message = sms, timeout = timeup)
+notify = notification_function.notify
 
 # Telegram Bot Alert Reminder
-load_dotenv()
-
-def send_alert(Alert_Message):
-    token = os.getenv("Telegram_Bot_Token")
-    chat_id = os.getenv("Telegram_Bot_Chat_ID")
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    
-    payload = {
-        "chat_id": chat_id,
-        "text": Alert_Message
-    }
-
-    try:
-        requests.post(url, json=payload)
-    except Exception as e:
-        print(f"Telegram Error: {e}")
-        time.sleep(2)
+send_alert = send_bot_alert.send_alert
 
 # Battery check logic
 os.system("cls")
-# speak("Hey! I am 'Cell Aegis' The Ultimate Version!\nI'll notify you Whenever your Laptop's Battery Hit, 80 and 20 Percent!\nBut Remember, I'll Make Sure to Hibernate your PC in  seconds if not plugged at 15 Percent! ")
+speak("Hey! I am 'Cell Aegis' The Ultimate Version!\nI'll notify you Whenever your Laptop's Battery Hit, 80 and 20 Percent!\nBut Remember, I'll Make Sure to Hibernate your PC in 15 seconds if not plugged at 15 Percent! ")
 
-rule = set()
+rule = set() # works as a small memory for percentage it has alreaded alerted
 
 while True:
-    battery = psutil.sensors_battery()
-    plugged = battery.power_plugged
-    percentage = battery.percent
+    battery = psutil.sensors_battery() 
+    plugged = battery.power_plugged # checks wheather power plugged or not
+    percentage = battery.percent # actual battery %
 
     if percentage <= 20 and percentage >= 16 and not plugged:
         low_thresholds = [20,18,16]
@@ -75,7 +45,7 @@ while True:
 
     elif percentage <= 15 and not plugged:
         rule.clear()
-        send_alert("Hurry up! You only have 30 seconds to Plugin Your PC's Charger. It's Going to Shutdown")
+        send_alert("Hurry up! You only have 15 seconds to Plugin Your PC's Charger. It's Going to Shutdown")
         notify("Battery Level at 15% ⚡","System Shuting down in 15sec! 😵",10)
         speak("Dreamer, Please plugin the charger, it's 15 percent, otherwise it'll shutdown in 30 seconds. You can also turn off Cell Aegis to not shutdown, but within 30 seconds! ")
         
@@ -111,5 +81,5 @@ while True:
             print(f"==> Your 'PC' is At {percentage}% Chargered ⚡!")
             rule.clear()
 
-    time.sleep(3)
+    time.sleep(15)
     os.system("cls")
