@@ -19,7 +19,7 @@ send_alert = send_bot_alert.send_alert
 
 # Battery check logic
 os.system("cls")
-speak("Hey! I am 'Cell Aegis' The Ultimate Version!\nI'll notify you Whenever your Laptop's Battery Hit, 80 and 20 Percent!\nBut Remember, I'll Make Sure to Hibernate your PC in 15 seconds if not plugged at 15 Percent! ")
+speak("Hey! I am 'Cell Aegis'!\nI'll notify you Whenever your Laptop's Battery Hit, 80 and 20 Percent!\nBut Remember, I'll Make Sure to Hibernate your PC in 15 seconds if not plugged at 15 Percent! ")
 
 rule = set() # works as a small memory for percentage it has alreaded alerted
 
@@ -37,7 +37,7 @@ while True:
             if low_level not in rule:
                 if percentage <= low_bat:
                     rule.add(low_level)
-                    send_alert("Hey Dreamer! Plug-in Your PC's Charger. It's less than 20%!")
+                    send_alert(f"Hey Dreamer! Plug-in Your PC's Charger. It's getting less than {percentage}%")
                     notify("Low battery level 🪫","Please Plug In The Charger 🔌",10)
                     speak("Hey Dreamer, Please Plug In The Charger Right Now!")
                     print(f"=> Battery is {percentage}% charged!")
@@ -45,9 +45,9 @@ while True:
 
     elif percentage <= 15 and not plugged:
         rule.clear()
-        send_alert("Hurry up! You only have 15 seconds to Plugin Your PC's Charger. It's Going to Shutdown")
-        notify("Battery Level at 15% ⚡","System Shuting down in 15sec! 😵",10)
-        speak("Dreamer, Please plugin the charger, it's 15 percent, otherwise it'll shutdown in 30 seconds. You can also turn off Cell Aegis to not shutdown, but within 30 seconds! ")
+        send_alert("Hurry up! You only have 15 seconds to Plugin Your PC's Charger. It's Going to Hibernate")
+        notify("Battery Level at 15% ⚡","System Hibernating in 15sec! 😵",10)
+        speak("Dreamer, Please plugin the charger, it's 15 percent, otherwise it'll Hibernate in 30 seconds. You can also turn off Cell Aegis to not shutdown, but within 30 seconds! ")
         
         time.sleep(15)
         winsound.Beep(1000,1000)
@@ -64,7 +64,7 @@ while True:
             if high_level not in rule:
                 if percentage >= high_bat:
                     rule.add(high_level)
-                    send_alert("Hey Dreamer! Disconnect Your PC's Charger. It's more than 80%!")
+                    send_alert(f"Hey Dreamer! Disconnect Your PC's Charger. It's approaching over {percentage}%")
                     notify("Higher Battery Level 🔋","Please Disconnect The Charger 🔌",10)
                     speak("Dreamer, Please Disconnect The Charger!")
                     print(f"=> Battery is {percentage}% charged!")
