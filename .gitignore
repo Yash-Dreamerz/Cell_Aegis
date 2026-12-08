@@ -1,6 +1,5 @@
-# Ignore secret environment variables.
-.env
-# File where experiment should be done not any main code.
-Exeperiments.py
-# Not reveling what's inside "__pycache__".
-__pycache__/
+files_4_ignor/
+# Ignores:
+# secret environment variables (.env)
+# &
+# .exeperiments.py
