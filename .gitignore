@@ -2,3 +2,5 @@
 .env
 # File where experiment should be done not any main code.
 Exeperiments.py
+# Not reveling what's inside "__pycache__".
+__pycache__/
